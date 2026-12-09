@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The extreme orders s = 1 and s = n − 1 are included. The bound on n makes natural-number subtraction agree with n minus one in the manuscript.",
+      "clause": "ternary-domain",
+      "conclusion": "Each map in the proposed comparison has the full domain and codomain F₃ⁿ in the same dimension.",
+      "definitions": "The abbreviation V n realizes the n-dimensional ternary coordinate space as functions from Fin n to ZMod 3. A choice of basis identifies the paper's extension field with this space over the base field.",
+      "dependencies": "ZMod 3 is a field because 3 is prime. The source identification in §4.2 uses a vector-space basis and requires no extension-field multiplication.",
+      "hypotheses": "The bounds 2 ≤ n and 1 ≤ s ≤ n − 1 reproduce the parameter range of (4.7) and Theorem 4.6 at q = 3.",
+      "nonvacuity": "The admissible parameters include n = 2 and s = 1, where both maps in the pinned counterexample exist.",
+      "quantifiers": "The target quantifies over all admissible dimensions n and orders s before choosing both maps on the same coordinate space.",
+      "scope_and_credit": "Hou and Zhao formulate the question for the codes of Theorems 4.5 and 4.6. The frozen title and statement specify the ternary specialization of its dimension component.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate covers planes through zero and planes disjoint from zero. The inclusive parameter bounds also allow hyperplanes.",
+      "clause": "affine-plane-sum",
+      "conclusion": "Each coefficient vector contributes one function value, so the nonzero sum is the pointwise affine-subspace sum from the source.",
+      "definitions": "An independent family gives a bijection from the coefficient vectors onto its span. Translating the span by a gives precisely the set summed over in (1.1).",
+      "dependencies": "The predicate uses finite sums and scalar multiplication over ZMod 3 together with Mathlib linear independence.",
+      "hypotheses": "Independence applies to the directions. The test on h requires a nonzero vector sum on every resulting plane.",
+      "nonvacuity": "For n = 2 and s = 1 the direction can be any nonzero vector, and there are twelve distinct affine lines on which to test the witnesses.",
+      "quantifiers": "The Lean predicate checks all translates a and all ordered independent families of s directions. Any affine s-plane admits such a representation.",
+      "scope_and_credit": "This is Hou and Zhao's affine-subspace definition (1.1) at q = 3. Their introduction credits Carlet for the binary notion and cites prior work for its q-ary study.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant monomial is included. At the lower endpoint s = 1 the rows generate the evaluations of all affine linear polynomials.",
+      "clause": "reed-muller-rows",
+      "conclusion": "Evaluations of these monomials span the evaluations of the reduced polynomials in (4.2), so they provide generator rows of the required Reed–Muller code.",
+      "definitions": "Fin 3 supplies the exponents zero, one and two. The sum of their values imposes the total degree of each reduced monomial, and the product row evaluates it at the column point.",
+      "dependencies": "The generator description uses the reduced representatives in §4.1. Linear combinations of the rows are exactly the evaluations of allowed reduced polynomials.",
+      "hypotheses": "The order of R₃ is s(3 − 1) − 1 by (4.7). With s at least one, its natural-number form 2 * s − 1 gives the same bound.",
+      "nonvacuity": "For n = 2 and s = 1 the Reed–Muller rows evaluate exactly the three monomials 1, x and y.",
+      "quantifiers": "Exponent vectors range over all assignments to the n variables that satisfy the total-degree bound.",
+      "scope_and_credit": "Hou and Zhao specify the reduced polynomials in §4.1, equation (4.2), and use this Reed–Muller order in §4.2, equation (4.7).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The column at zero is included. Dependent or zero function-coordinate rows are permitted and give their corresponding linear constraints.",
+      "clause": "parity-check-matrix",
+      "conclusion": "The matrix gives the parity checks in (4.7). The common kernel depends only on the row span, so the use of monomial generator rows preserves the code.",
+      "definitions": "The left summand evaluates the Reed–Muller monomials, and the right summand takes the ith coordinate of the function at the same point.",
+      "dependencies": "The matrix ring is ZMod 3. Linear equations from any two spanning row families for the same space have the same solutions.",
+      "hypotheses": "The construction uses a common point indexing for the generator rows and the coordinate rows. The source permits any generator matrix for the Reed–Muller row space.",
+      "nonvacuity": "At n = 2 and s = 1 the word space has nine coordinates. The two maps impose different numbers of independent checks.",
+      "quantifiers": "The rows range over the monomial indices and every one of the n function coordinates. Each point of V has a column.",
+      "scope_and_credit": "The stacked parity-check construction is from Hou and Zhao's equation (4.7). TrureTuring applies that construction to its two ternary witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word lies in the kernel for every map. Row rank may vary with the map while code length stays fixed.",
+      "clause": "kernel-dimension",
+      "conclusion": "The quantity placed on each side of the target equality is dim C_s for the corresponding map, over the same ternary field as the source code.",
+      "definitions": "The code is the kernel of the resulting linear map. Module.finrank over ZMod 3 gives the dimension of that kernel.",
+      "dependencies": "The meaning of the code follows from the matrix-to-linear-map construction. Finite-dimensional rank and nullity use the same base field as the parity matrix.",
+      "hypotheses": "The parity equations are homogeneous and the word space is finite-dimensional because the point set has 3ⁿ elements.",
+      "nonvacuity": "The witness example gives kernel cardinalities 243 and 81 in the nine-coordinate space, hence code dimensions five and four.",
+      "quantifiers": "For each parameter pair and map, a word assigns a ternary scalar to each point. Matrix multiplication checks the word in every row.",
+      "scope_and_credit": "Hou and Zhao define the code by parity checks in (4.7) and give a dimension lower bound in (4.10). The unequal witness dimensions are due to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible first order is included, including in n = 2. The assertion also includes every higher order through n − 1.",
+      "clause": "dimension-independence",
+      "conclusion": "The target states the affirmative universal assertion. A pair of sum-free maps at the same parameters with distinct code dimensions proves its negation.",
+      "definitions": "The equality compares finranks of the two parity-check kernels built using the same ternary base field and Reed–Muller order.",
+      "dependencies": "The target definitions are self-contained with Mathlib. The proposed disproof imports the fixed TrureTuring result after matching its claim to the frozen proposition.",
+      "hypotheses": "Each map satisfies its own affine-sum condition. The common parameters satisfy the full source bounds and there is no injectivity or nondegeneracy requirement on the maps.",
+      "nonvacuity": "The pinned result has two first-order sum-free witnesses at n = 2, with dimensions five and four. Their existence gives a genuine counterexample within the target range.",
+      "quantifiers": "The universal quantifiers over n, s, f and g assert constancy in f for each fixed admissible n and s.",
+      "scope_and_credit": "The first unnumbered question after Theorem 4.6 in Hou and Zhao §4.2 has a dimension and a minimum-weight component. This target fixes its ternary dimension component, and TrureTuring Blueprint Theorem 1.8 records the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ff72042571fa84a56cdd2e56ced24a91215a6cea9b6334b59b86a73ec97dd1e",
+  "repository": "lean4human/L4H-20261209-094945-BB22-HouZhaoTernarySumFreeCodeDimensionIndependence",
+  "reviewer_operation": "site-review-sOTw2cYLaZAsaGXCNlUzkmzwNPTjkrmM23WlJZJMVIQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the full ternary dimension-independence statement in the frozen English manuscript and its Chinese translation. They connect the underlying vector space and all parameter bounds, affine-plane sums, reduced Reed–Muller evaluations, all stacked parity-check rows, the kernel dimension and the universal equality to the frozen Lean file. The source locator isolates the dimension component, so the neighboring minimum-weight and range questions have their own review coordinates.",
+  "source_digest": "4325c40fba35f485bab5150af0cc565511d8f650f9a4cf924f5e5b697c52f0a1",
+  "target_id": "proposition"
+}
