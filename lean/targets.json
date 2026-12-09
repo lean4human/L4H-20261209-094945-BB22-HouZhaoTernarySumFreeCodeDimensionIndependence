@@ -24,6 +24,30 @@
           "value": "本题考察在 $\\mathbb{F}_3$ 上固定 $n,s$ 后，各仿射子空间上的非零求和条件能否唯一确定 Reed–Muller 校验矩阵的核维数。定理 4.6 给出了该维数的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest admissible n is two. Both s = 1 and s = n−1 are included. The affine sums cover every translate, and the matrix includes the column at zero.",
+        "correspondence": {
+          "conclusion": "For each fixed admissible n and s, any two such maps define ternary codes of equal dimension.",
+          "correspondence": "An independent direction family parametrizes its affine plane bijectively. Reduced monomial evaluations span the stated generator space. The frozen matrix multiplication and finrank then give the intended code dimension.",
+          "definitions": "Use the ternary coordinate space, the nonzero sum over each affine s-plane, the reduced monomial evaluation rows of R₃(2s−1,n), and the kernel of their matrix with the n function-coordinate rows appended.",
+          "hypotheses": "Both maps have the same domain and codomain F₃ⁿ and are s-th order sum-free for the same order s, with n ≥ 2 and 1 ≤ s ≤ n−1.",
+          "reviewer": "site-review-sOTw2cYLaZAsaGXCNlUzkmzwNPTjkrmM23WlJZJMVIQ",
+          "scope": "The target is the affirmative ternary dimension assertion in the first question after Theorem 4.6. The adjacent minimum-weight independence and two range questions have separate conclusions.",
+          "source_statement": "Hou and Zhao, arXiv:2609.31489v1, §4.2, printed and PDF p. 14, first unnumbered question after Theorem 4.6, dimension independence specialized to q = 3. Definitions are at (1.1), (4.2) and (4.7)."
+        },
+        "dependencies": "The target uses Mathlib finite sums, linear independence, matrices and finite-dimensional linear algebra. The source comparison uses equations (1.1), (4.2) and (4.7).",
+        "domains": "The indices n and s are natural numbers in the stated inclusive bounds. The point space and the word space are finite vector spaces over ZMod 3, with one word coordinate for every point.",
+        "evidence": {
+          "audit_sha256": "54a458e92f0ab6f6b22a8f336f188ffe8c2c2b4ea5f2a9a347255337b1541343",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ff72042571fa84a56cdd2e56ced24a91215a6cea9b6334b59b86a73ec97dd1e"
+        },
+        "nonvacuity": "At n = 2 and s = 1, both coordinate maps in the pinned refutation are sum-free. Their finite parity-check kernels have dimensions five and four.",
+        "preparer": "site-publication-8fb839e1470b822f9cd77232338cd01f68a5decf",
+        "reviewer": "site-review-sOTw2cYLaZAsaGXCNlUzkmzwNPTjkrmM23WlJZJMVIQ",
+        "source_sha256": "4325c40fba35f485bab5150af0cc565511d8f650f9a4cf924f5e5b697c52f0a1",
+        "target_digest": "d7a98fa5c71e038cbae78a630dcccc33f3a94881bd0ce43ab6de4f379dbeda43"
+      },
       "source": {
         "authors": [
           "Xiang-dong Hou",
@@ -35,7 +59,7 @@
         "revision": "8fb839e1470b822f9cd77232338cd01f68a5decf",
         "sha256": "4325c40fba35f485bab5150af0cc565511d8f650f9a4cf924f5e5b697c52f0a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7a98fa5c71e038cbae78a630dcccc33f3a94881bd0ce43ab6de4f379dbeda43"
     }
   }

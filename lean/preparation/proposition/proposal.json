@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $n\\ge 2$ and $1\\le s\\le n-1$, put $V=\\mathbb{F}_3^n$.",
+      "id": "ternary-domain",
+      "lean_fragment": "∀ n s : ℕ, 2 ≤ n → 1 ≤ s → s ≤ n - 1 →\n    ∀ f g : HouZhaoTernaryCode.V n → HouZhaoTernaryCode.V n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map $h\\colon V\\to V$ is $s$th-order sum-free if $\\sum_{x\\in A}h(x)\\ne 0$ for every affine $s$-dimensional subspace $A$ of $V$.",
+      "id": "affine-plane-sum",
+      "lean_fragment": "∀ (a : HouZhaoTernaryCode.V n) (u : Fin s → HouZhaoTernaryCode.V n), LinearIndependent (ZMod 3) u →\n    (∑ c : Fin s → ZMod 3, f (a + ∑ i, c i • u i)) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This Reed–Muller code consists of the evaluations on $V$ of polynomials of total degree at most $2s-1$ and degree at most $2$ in each variable.",
+      "id": "reed-muller-rows",
+      "lean_fragment": "{e : Fin n → Fin 3 // ∑ i, (e i).val ≤ 2 * s - 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_s$ be a generator matrix of the ternary Reed–Muller code $R_3(2s-1,n)$, whose columns are indexed by $V$.",
+      "id": "parity-check-matrix",
+      "lean_fragment": "Matrix (HouZhaoTernaryCode.Monomials n s ⊕ Fin n) (HouZhaoTernaryCode.V n) (ZMod 3) :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => f x i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $C_s(h)$ as the kernel over $\\mathbb{F}_3$ of the parity-check matrix obtained by appending the $n$ coordinate rows of $h$ to $A_s$.",
+      "id": "kernel-dimension",
+      "lean_fragment": "(HouZhaoTernaryCode.parityMatrix n s f).mulVecLin\n\n/-- The dimension of `C_s(f)` over the ternary field. -/\nnoncomputable def HouZhaoTernaryCode.codeDim (n s : ℕ)\n    (f : HouZhaoTernaryCode.V n → HouZhaoTernaryCode.V n) : ℕ :=\n  Module.finrank (ZMod 3) (LinearMap.ker (HouZhaoTernaryCode.parityCheck n s f))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $n,s$ and every pair of $s$th-order sum-free maps $f,g\\colon V\\to V$, must $\\dim_{\\mathbb{F}_3} C_s(f)=\\dim_{\\mathbb{F}_3} C_s(g)$?",
+      "id": "dimension-independence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n s : ℕ, 2 ≤ n → 1 ≤ s → s ≤ n - 1 →\n    ∀ f g : HouZhaoTernaryCode.V n → HouZhaoTernaryCode.V n,\n      HouZhaoTernaryCode.SumFree s f → HouZhaoTernaryCode.SumFree s g →\n        HouZhaoTernaryCode.codeDim n s f = HouZhaoTernaryCode.codeDim n s g",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8fb839e1470b822f9cd77232338cd01f68a5decf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition fixes the equality of the two ternary code dimensions for arbitrary admissible parameters and pairs of sum-free maps, so a formal proof or a counterexample can be checked against that exact assertion.",
+      "credit": "Xiang-dong Hou and Shujun Zhao posed the question in arXiv:2609.31489v1, §4.2, p. 14. The Omega Institute's TrureTuring project formalized the ternary refutation in SumFreeCodeDimensionRefutation.result and records it as Blueprint Theorem 1.8.",
+      "motivation": "Hou and Zhao ask whether the independence of the code parameters in the binary APN case persists for codes associated to higher-order sum-free functions. This entry takes the dimension component at q = 3.",
+      "statement": "For integers $n\\ge 2$ and $1\\le s\\le n-1$, put $V=\\mathbb{F}_3^n$. A map $h\\colon V\\to V$ is $s$th-order sum-free if $\\sum_{x\\in A}h(x)\\ne 0$ for every affine $s$-dimensional subspace $A$ of $V$.\n\nLet $A_s$ be a generator matrix of the ternary Reed–Muller code $R_3(2s-1,n)$, whose columns are indexed by $V$. This Reed–Muller code consists of the evaluations on $V$ of polynomials of total degree at most $2s-1$ and degree at most $2$ in each variable. Define $C_s(h)$ as the kernel over $\\mathbb{F}_3$ of the parity-check matrix obtained by appending the $n$ coordinate rows of $h$ to $A_s$.\n\nFor every such $n,s$ and every pair of $s$th-order sum-free maps $f,g\\colon V\\to V$, must $\\dim_{\\mathbb{F}_3} C_s(f)=\\dim_{\\mathbb{F}_3} C_s(g)$?",
+      "title": "Hou–Zhao’s §4.2 question on dimension independence for ternary sum-free codes"
+    },
+    "zh": {
+      "contribution": "冻结命题对每组允许的维数和阶数以及任意两个无和函数断言关联码维数相等。该陈述给出检验证明或反例的固定目标。",
+      "credit": "Xiang-dong Hou 和 Shujun Zhao 在 arXiv:2609.31489v1 第 14 页第 4.2 节提问。The Omega Institute 的 TrureTuring 项目以 SumFreeCodeDimensionRefutation.result 形式化三元情形的否证，并在 Blueprint 定理 1.8 登记。",
+      "motivation": "Hou 和 Zhao 考察二元 APN 情形中码参数对函数的独立性是否延伸到高阶无和函数关联码。本条取三元域上的维数子问。",
+      "statement": "给定整数 $n\\ge 2$ 和 $1\\le s\\le n-1$，令 $V=\\mathbb{F}_3^n$。若对 $V$ 中每个 $s$ 维仿射子空间 $A$ 都有 $\\sum_{x\\in A}h(x)\\ne 0$，则称映射 $h\\colon V\\to V$ 为 $s$ 阶无和（sum-free）函数。\n\n令 $A_s$ 为三元 Reed–Muller 码 $R_3(2s-1,n)$ 的生成矩阵，其列由 $V$ 的各点索引。这个 Reed–Muller 码由总次数至多 $2s-1$ 且每个变量的次数至多 $2$ 的多项式在 $V$ 上的求值构成。在 $A_s$ 下方附加 $h$ 的 $n$ 个坐标函数的求值行，所得校验矩阵在 $\\mathbb{F}_3$ 上的核记作 $C_s(h)$。\n\n对每组这样的 $n,s$ 以及任意两个 $s$ 阶无和函数 $f,g\\colon V\\to V$，是否必有 $\\dim_{\\mathbb{F}_3} C_s(f)=\\dim_{\\mathbb{F}_3} C_s(g)$？",
+      "title": "Hou–Zhao 第 4.2 节关于三元无和函数关联码的维数独立性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094945-BB22-HouZhaoTernarySumFreeCodeDimensionIndependence",
+  "review_scope": {
+    "boundary_cases": "The smallest admissible n is two. Both s = 1 and s = n−1 are included. The affine sums cover every translate, and the matrix includes the column at zero.",
+    "correspondence": {
+      "conclusion": "For each fixed admissible n and s, any two such maps define ternary codes of equal dimension.",
+      "correspondence": "An independent direction family parametrizes its affine plane bijectively. Reduced monomial evaluations span the stated generator space. The frozen matrix multiplication and finrank then give the intended code dimension.",
+      "definitions": "Use the ternary coordinate space, the nonzero sum over each affine s-plane, the reduced monomial evaluation rows of R₃(2s−1,n), and the kernel of their matrix with the n function-coordinate rows appended.",
+      "hypotheses": "Both maps have the same domain and codomain F₃ⁿ and are s-th order sum-free for the same order s, with n ≥ 2 and 1 ≤ s ≤ n−1.",
+      "reviewer": "site-review-sOTw2cYLaZAsaGXCNlUzkmzwNPTjkrmM23WlJZJMVIQ",
+      "scope": "The target is the affirmative ternary dimension assertion in the first question after Theorem 4.6. The adjacent minimum-weight independence and two range questions have separate conclusions.",
+      "source_statement": "Hou and Zhao, arXiv:2609.31489v1, §4.2, printed and PDF p. 14, first unnumbered question after Theorem 4.6, dimension independence specialized to q = 3. Definitions are at (1.1), (4.2) and (4.7)."
+    },
+    "dependencies": "The target uses Mathlib finite sums, linear independence, matrices and finite-dimensional linear algebra. The source comparison uses equations (1.1), (4.2) and (4.7).",
+    "domains": "The indices n and s are natural numbers in the stated inclusive bounds. The point space and the word space are finite vector spaces over ZMod 3, with one word coordinate for every point.",
+    "nonvacuity": "At n = 2 and s = 1, both coordinate maps in the pinned refutation are sum-free. Their finite parity-check kernels have dimensions five and four.",
+    "preparer": "site-publication-8fb839e1470b822f9cd77232338cd01f68a5decf",
+    "reviewer": "site-review-sOTw2cYLaZAsaGXCNlUzkmzwNPTjkrmM23WlJZJMVIQ",
+    "source_sha256": "4325c40fba35f485bab5150af0cc565511d8f650f9a4cf924f5e5b697c52f0a1",
+    "target_digest": "d7a98fa5c71e038cbae78a630dcccc33f3a94881bd0ce43ab6de4f379dbeda43"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiang-dong Hou",
+      "Shujun Zhao"
+    ],
+    "locator": "§4.2, printed and PDF p. 14, first unnumbered question immediately after Theorem 4.6, dimension independence at q = 3. See also (1.1) on p. 1, (4.2) on p. 12, and (4.7) on p. 13.",
+    "path": "README.md",
+    "prior_credit": "Xiang-dong Hou and Shujun Zhao posed the dimension-independence question in §4.2. TrureTuring (The Omega Institute) formalized its refutation at q = 3 as D5.S3.Arith.SumFreeCodeDimensionRefutation.result at 837f9c718ae0607cf45876459311ba4677717d22. At n = 2 and s = 1, the first-order sum-free maps (x,y) ↦ (x² + y², 0) and (x,y) ↦ (x², y²) give code dimensions 5 and 4, respectively.",
+    "revision": "8fb839e1470b822f9cd77232338cd01f68a5decf",
+    "sha256": "4325c40fba35f485bab5150af0cc565511d8f650f9a4cf924f5e5b697c52f0a1"
+  },
+  "source_digest": "4325c40fba35f485bab5150af0cc565511d8f650f9a4cf924f5e5b697c52f0a1",
+  "sources": {
+    "README.md": {
+      "sha256": "4325c40fba35f485bab5150af0cc565511d8f650f9a4cf924f5e5b697c52f0a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.Field.ZMod\nimport Mathlib.Data.Fintype.Sum\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.LinearAlgebra.FiniteDimensional.Lemmas\nimport Mathlib.LinearAlgebra.LinearIndependent.Basic\n\nopen scoped BigOperators\n\nprivate instance houZhaoTernaryPrime : Fact (Nat.Prime 3) := ⟨by decide⟩\n\n/-- The `n`-dimensional coordinate space over the ternary field. -/\nabbrev HouZhaoTernaryCode.V (n : ℕ) := Fin n → ZMod 3\n\n/-- The sum on every affine `s`-plane is nonzero. -/\ndef HouZhaoTernaryCode.SumFree {n : ℕ} (s : ℕ) (f : HouZhaoTernaryCode.V n → HouZhaoTernaryCode.V n) : Prop :=\n  ∀ (a : HouZhaoTernaryCode.V n) (u : Fin s → HouZhaoTernaryCode.V n), LinearIndependent (ZMod 3) u →\n    (∑ c : Fin s → ZMod 3, f (a + ∑ i, c i • u i)) ≠ 0\n\n/-- The reduced monomials of total degree at most `2 * s - 1`. -/\nabbrev HouZhaoTernaryCode.Monomials (n s : ℕ) :=\n  {e : Fin n → Fin 3 // ∑ i, (e i).val ≤ 2 * s - 1}\n\n/-- The Reed–Muller evaluation rows followed by the coordinate rows of `f`. -/\ndef HouZhaoTernaryCode.parityMatrix (n s : ℕ)\n    (f : HouZhaoTernaryCode.V n → HouZhaoTernaryCode.V n) :\n    Matrix (HouZhaoTernaryCode.Monomials n s ⊕ Fin n) (HouZhaoTernaryCode.V n) (ZMod 3) :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => f x i\n\n/-- The parity-check linear map whose kernel is `C_s(f)`. -/\ndef HouZhaoTernaryCode.parityCheck (n s : ℕ)\n    (f : HouZhaoTernaryCode.V n → HouZhaoTernaryCode.V n) :\n    (HouZhaoTernaryCode.V n → ZMod 3) →ₗ[ZMod 3]\n      ((HouZhaoTernaryCode.Monomials n s ⊕ Fin n) → ZMod 3) :=\n  (HouZhaoTernaryCode.parityMatrix n s f).mulVecLin\n\n/-- The dimension of `C_s(f)` over the ternary field. -/\nnoncomputable def HouZhaoTernaryCode.codeDim (n s : ℕ)\n    (f : HouZhaoTernaryCode.V n → HouZhaoTernaryCode.V n) : ℕ :=\n  Module.finrank (ZMod 3) (LinearMap.ker (HouZhaoTernaryCode.parityCheck n s f))\n\n/-- Hou–Zhao, arXiv:2609.31489v1, §4.2, p. 14, dimension independence at `q = 3`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n s : ℕ, 2 ≤ n → 1 ≤ s → s ≤ n - 1 →\n    ∀ f g : HouZhaoTernaryCode.V n → HouZhaoTernaryCode.V n,\n      HouZhaoTernaryCode.SumFree s f → HouZhaoTernaryCode.SumFree s g →\n        HouZhaoTernaryCode.codeDim n s f = HouZhaoTernaryCode.codeDim n s g\n",
+    "state": "preparing",
+    "target_digest": "d7a98fa5c71e038cbae78a630dcccc33f3a94881bd0ce43ab6de4f379dbeda43"
+  },
+  "target_id": "proposition"
+}
