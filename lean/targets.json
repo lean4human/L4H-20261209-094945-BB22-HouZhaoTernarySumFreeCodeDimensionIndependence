@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094945-BB22-HouZhaoTernarySumFreeCodeDimensionIndependence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $n\\ge 2$ and $1\\le s\\le n-1$, put $V=\\mathbb{F}_3^n$. A map $h\\colon V\\to V$ is $s$th-order sum-free if $\\sum_{x\\in A}h(x)\\ne 0$ for every affine $s$-dimensional subspace $A$ of $V$.\n\nLet $A_s$ be a generator matrix of the ternary Reed–Muller code $R_3(2s-1,n)$, whose columns are indexed by $V$. This Reed–Muller code consists of the evaluations on $V$ of polynomials of total degree at most $2s-1$ and degree at most $2$ in each variable. Define $C_s(h)$ as the kernel over $\\mathbb{F}_3$ of the parity-check matrix obtained by appending the $n$ coordinate rows of $h$ to $A_s$.\n\nFor every such $n,s$ and every pair of $s$th-order sum-free maps $f,g\\colon V\\to V$, must $\\dim_{\\mathbb{F}_3} C_s(f)=\\dim_{\\mathbb{F}_3} C_s(g)$?",
+          "title": "Hou–Zhao’s §4.2 question on dimension independence for ternary sum-free codes",
+          "value": "The question asks whether the nonzero affine-sum condition determines the dimension of the Reed–Muller parity-check kernel at fixed $n$ and $s$ over $\\mathbb{F}_3$. Theorem 4.6 gives a lower bound for that dimension."
+        },
+        "zh": {
+          "statement": "给定整数 $n\\ge 2$ 和 $1\\le s\\le n-1$，令 $V=\\mathbb{F}_3^n$。若对 $V$ 中每个 $s$ 维仿射子空间 $A$ 都有 $\\sum_{x\\in A}h(x)\\ne 0$，则称映射 $h\\colon V\\to V$ 为 $s$ 阶无和（sum-free）函数。\n\n令 $A_s$ 为三元 Reed–Muller 码 $R_3(2s-1,n)$ 的生成矩阵，其列由 $V$ 的各点索引。这个 Reed–Muller 码由总次数至多 $2s-1$ 且每个变量的次数至多 $2$ 的多项式在 $V$ 上的求值构成。在 $A_s$ 下方附加 $h$ 的 $n$ 个坐标函数的求值行，所得校验矩阵在 $\\mathbb{F}_3$ 上的核记作 $C_s(h)$。\n\n对每组这样的 $n,s$ 以及任意两个 $s$ 阶无和函数 $f,g\\colon V\\to V$，是否必有 $\\dim_{\\mathbb{F}_3} C_s(f)=\\dim_{\\mathbb{F}_3} C_s(g)$？",
+          "title": "Hou–Zhao 第 4.2 节关于三元无和函数关联码的维数独立性问题",
+          "value": "本题考察在 $\\mathbb{F}_3$ 上固定 $n,s$ 后，各仿射子空间上的非零求和条件能否唯一确定 Reed–Muller 校验矩阵的核维数。定理 4.6 给出了该维数的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiang-dong Hou",
+          "Shujun Zhao"
+        ],
+        "locator": "§4.2, printed and PDF p. 14, first unnumbered question immediately after Theorem 4.6, dimension independence at q = 3. See also (1.1) on p. 1, (4.2) on p. 12, and (4.7) on p. 13.",
+        "path": "README.md",
+        "prior_credit": "Xiang-dong Hou and Shujun Zhao posed the dimension-independence question in §4.2. TrureTuring (The Omega Institute) formalized its refutation at q = 3 as D5.S3.Arith.SumFreeCodeDimensionRefutation.result at 837f9c718ae0607cf45876459311ba4677717d22. At n = 2 and s = 1, the first-order sum-free maps (x,y) ↦ (x² + y², 0) and (x,y) ↦ (x², y²) give code dimensions 5 and 4, respectively.",
+        "revision": "8fb839e1470b822f9cd77232338cd01f68a5decf",
+        "sha256": "4325c40fba35f485bab5150af0cc565511d8f650f9a4cf924f5e5b697c52f0a1"
+      },
+      "state": "preparing",
+      "target_digest": "d7a98fa5c71e038cbae78a630dcccc33f3a94881bd0ce43ab6de4f379dbeda43"
+    }
+  }
 }
